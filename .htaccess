@@ -1,0 +1,12 @@
+RewriteEngine On
+RewriteBase /salao-beleza/
+
+# Bloquear acesso a pastas sensíveis
+RewriteRule ^(app|config|database|storage|routes)/ - [F,L]
+
+# Arquivos/pastas existentes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Front controller
+RewriteRule ^ index.php [QSA,L]
